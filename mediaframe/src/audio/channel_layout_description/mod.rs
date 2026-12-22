@@ -29,7 +29,7 @@
 //! name and no mask. Keeping them apart is what lets a value be honest
 //! about which of the two it actually knows.
 
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 use std::vec::Vec;
 
 use crate::audio::{ChannelLayout, ChannelOrder, ChannelSpec};

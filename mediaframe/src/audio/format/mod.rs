@@ -5,7 +5,7 @@
 use core::str::FromStr;
 
 use derive_more::{Display, IsVariant, TryUnwrap, Unwrap};
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// Audio sample format — FFmpeg `AVSampleFormat`.
 ///
@@ -190,7 +190,7 @@ impl FromStr for SampleFormat {
       b"dblp" => Self::Dblp,
       b"s64" => Self::S64,
       b"s64p" => Self::S64p,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }
@@ -527,7 +527,7 @@ impl FromStr for ContainerFormat {
       b"mka" => Self::Mka,
       b"m4a" => Self::M4a,
       b"caf" => Self::Caf,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }

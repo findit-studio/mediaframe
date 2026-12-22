@@ -107,7 +107,7 @@
 use core::str::FromStr;
 
 use derive_more::{Display, IsVariant, TryUnwrap, Unwrap};
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// Still-image format — standard photo formats plus curated camera-RAW.
 ///
@@ -514,7 +514,7 @@ impl FromStr for Format {
       b"x3f" => Self::X3f,
       b"mrw" => Self::Mrw,
       b"gpr" => Self::Gpr,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }

@@ -29,7 +29,7 @@
 //! with a `match` or [`IsVariant`](derive_more::IsVariant)'s `is_other`.
 use core::str::FromStr;
 use derive_more::{Display, IsVariant, TryUnwrap, Unwrap};
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 /** Video codec family — every codec FFmpeg n9.0 knows under media type `video`.
 
 `#[non_exhaustive]` keeps future additions non-breaking; the `Other(Utf8Bytes)` arm is the lossless escape for codecs added upstream before this file is regenerated.*/
@@ -1770,7 +1770,7 @@ impl FromStr for VideoCodec {
       b"zerocodec" => Self::Zerocodec,
       b"zlib" => Self::Zlib,
       b"zmbv" => Self::Zmbv,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }
@@ -3172,7 +3172,7 @@ impl FromStr for AudioCodec {
       b"xan_dpcm" => Self::XanDpcm,
       b"xma1" => Self::Xma1,
       b"xma2" => Self::Xma2,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }
@@ -3446,7 +3446,7 @@ impl FromStr for SubtitleCodec {
       b"vplayer" => Self::Vplayer,
       b"webvtt" => Self::Webvtt,
       b"xsub" => Self::Xsub,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }
@@ -3584,7 +3584,7 @@ impl FromStr for DataCodec {
       b"smpte_436m_anc" => Self::Smpte436mAnc,
       b"timed_id3" => Self::TimedId3,
       b"ttf" => Self::Ttf,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }
@@ -3668,7 +3668,7 @@ impl FromStr for AttachmentCodec {
       b"bin_data" => Self::BinData,
       b"otf" => Self::Otf,
       b"ttf" => Self::Ttf,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }

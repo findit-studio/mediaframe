@@ -13,7 +13,7 @@
 use core::str::FromStr;
 
 use derive_more::{Display, IsVariant, TryUnwrap, Unwrap};
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// Subtitle file / track *format* — the demuxer-tag axis of a subtitle
 /// stream (`"srt"` / `"webvtt"` / `"ass"` / image-based `"pgs"` / …).
@@ -256,7 +256,7 @@ impl FromStr for Format {
       b"hdmv_pgs_subtitle" => Self::HdmvPgs,
       b"dvb_subtitle" => Self::DvbSub,
       b"xsub" => Self::XSub,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }

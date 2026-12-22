@@ -2,14 +2,13 @@
 //! ID3v2 `APIC` frames / MP4 `covr` atoms / Vorbis `METADATA_BLOCK_PICTURE` /
 //! FLAC `PICTURE` blocks.
 
-use bytes::Bytes;
-use smol_bytes::Utf8Bytes;
+use packvec::{Bytes, Utf8Bytes};
 
 /// Embedded cover-art image for an audio stream.
 ///
 /// `mime` is the IANA media-type string for the picture payload
 /// (`"image/jpeg"`, `"image/png"`, …); `data` is the raw encoded
-/// image bytes — opaque to this crate, held as [`bytes::Bytes`] so a
+/// image bytes — opaque to this crate, held as [`packvec::Bytes`] so a
 /// large image clones in O(1) (refcount bump) rather than a deep copy.
 /// Both must be non-empty (an empty mime or empty payload is not a
 /// meaningful cover-art attachment); use [`CoverArt::try_new`].
@@ -117,7 +116,7 @@ impl CoverArt {
     self.data.as_ref()
   }
 
-  /// Returns the image payload as a cheaply-cloneable [`bytes::Bytes`]
+  /// Returns the image payload as a cheaply-cloneable [`packvec::Bytes`]
   /// handle (O(1) refcount bump, no copy).
   #[cfg_attr(not(tarpaulin), inline(always))]
   pub fn data_bytes(&self) -> Bytes {

@@ -14,7 +14,7 @@
 //! bytes, which makes all three `Copy`, makes a clone a register move, and makes equality a
 //! fixed-width comparison rather than a dereference.
 //!
-//! That is the whole difference from a text seat like `smol_bytes::Utf8Bytes`, which exists for
+//! That is the whole difference from a text seat like `packvec::Utf8Bytes`, which exists for
 //! text whose length is *not* bounded — and the one seat in this household that still needs one is
 //! [`LanguageId`](super::LanguageId)'s tail, which holds every variant, extension and private-use
 //! subtag a tag carries and has no width the grammar bounds.

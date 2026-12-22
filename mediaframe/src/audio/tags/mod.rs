@@ -1,7 +1,7 @@
 //! Embedded audio metadata tags — FFmpeg / Vorbis-Comment / iTunes
 //! atom-style key-value side data (artist, album, year, genre, …).
 
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 use crate::lang::LanguageId;
 

@@ -26,7 +26,7 @@ fn open_enum_serializes_as_slug() {
   );
   round_trip(&VideoCodec::H264);
   // Unknown slug rides the `Other` arm losslessly.
-  let custom = VideoCodec::Other(smol_bytes::Utf8Bytes::from("zzcodec"));
+  let custom = VideoCodec::Other(packvec::Utf8Bytes::from("zzcodec"));
   assert_eq!(serde_json::to_string(&custom).unwrap(), "\"zzcodec\"");
   round_trip(&custom);
   round_trip(&ChannelLayout::default());
@@ -217,7 +217,7 @@ fn a_tag_the_suppression_must_not_fold_survives_the_document() {
       "`{tag}` — the script seat"
     );
     assert_eq!(
-      read.rest().map(smol_bytes::Utf8Bytes::as_str),
+      read.rest().map(packvec::Utf8Bytes::as_str),
       Some(tail),
       "`{tag}` — the tail seat"
     );
@@ -500,7 +500,7 @@ fn sparse_json_uses_serde_default_on_default_backed_structs() {
 
   // Tags: only `title` present; the rest fall back to absent sentinels.
   let t: Tags = serde_json::from_str(r#"{"title":"hello"}"#).unwrap();
-  let expected = Tags::new().with_title(smol_bytes::Utf8Bytes::from("hello"));
+  let expected = Tags::new().with_title(packvec::Utf8Bytes::from("hello"));
   assert_eq!(t, expected);
 
   // Tags: completely empty object → fully-default value (no missing-field error).
@@ -509,7 +509,7 @@ fn sparse_json_uses_serde_default_on_default_backed_structs() {
 
   // Device: only `make` present.
   let d: Device = serde_json::from_str(r#"{"make":"Apple"}"#).unwrap();
-  let expected = Device::new().with_make(smol_bytes::Utf8Bytes::from("Apple"));
+  let expected = Device::new().with_make(packvec::Utf8Bytes::from("Apple"));
   assert_eq!(d, expected);
 
   // Loudness: partial measurement.

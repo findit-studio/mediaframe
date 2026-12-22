@@ -539,7 +539,7 @@ fn primaries_chromaticities_and_white_point() {
   // value is reached through a `const` **reference**, not built as a
   // temporary: at the `alloc` tier `Other(Utf8Bytes)` gives this enum a
   // destructor const-eval cannot run — the carrier's heap arm holds a
-  // `bytes::Bytes`, whose inline `AtomicPtr` makes the type non-`freeze`,
+  // `packvec::Utf8Bytes`, whose shared storage makes the type non-`freeze`,
   // so the temporary cannot be promoted and its drop lands inside the
   // const body (`E0493`). A `&'static` const drops nothing, so the call
   // is what it always was: a `const fn` evaluated at compile time, here

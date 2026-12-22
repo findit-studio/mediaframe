@@ -11,7 +11,7 @@ use std::{
   vec::Vec,
 };
 
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 use super::{LanguageId, ParseLanguageIdError};
 use crate::lang::{Language, ParseLanguageError, ParseRegionError, Region, ScriptSubtag, registry};

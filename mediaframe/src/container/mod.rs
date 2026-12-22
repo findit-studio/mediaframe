@@ -9,7 +9,7 @@
 use core::str::FromStr;
 
 use derive_more::{Display, IsVariant, TryUnwrap, Unwrap};
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// Top-level multimedia container format.
 ///
@@ -403,7 +403,7 @@ impl FromStr for Format {
       b"gxf" => Self::Gxf,
       b"3gp" | b"3gpp" => Self::Threegp,
       b"3g2" | b"3gp2" => Self::Threeg2,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }

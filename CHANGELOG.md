@@ -6,6 +6,29 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.14.0] — 2026-12-23
+
+**Breaking:** the public dependencies `smol-bytes` (`0.2`) and `bytes` (`1`) are replaced by `packvec` (`0.1`).
+
+### Changed
+
+- **`smol-bytes` + `bytes` → `packvec` 0.1** (#74).
+  Every text seat in the public API — the `Other(Utf8Bytes)` escape arms,
+  the `lang` subtags and `LanguageId::rest`, `ChannelSpec`,
+  `ChannelLayoutDescription`, `Tags`, `Device`, `GeoLocationError`, and
+  related types — now carries `packvec::Utf8Bytes` instead of
+  `smol_bytes::Utf8Bytes`. Embedded binary payloads — `CoverArt::data_bytes`
+  and `Fingerprint::value_bytes` (and their `Into<Bytes>` constructors) —
+  now carry `packvec::Bytes` instead of `bytes::Bytes`.
+  Note for callers passing non-`'static` `&str` values into generic
+  `Into<Utf8Bytes>` constructors: `packvec::Utf8Bytes` implements
+  `From<&'static str>` (zero-copy static borrowing) rather than
+  `From<&str>`, so borrowed non-`'static` slices convert via
+  `Utf8Bytes::copy_from_str(s)` or `String`.
+  The `alloc` feature enables `packvec/alloc` and `packvec/simdutf8`, `std`
+  forwards `packvec?/std`, and `serde` forwards `packvec?/serde`. Both
+  serde and buffa wire encodings are unchanged, byte for byte.
+
 ## [0.13.0] — 2026-11-05
 
 **Breaking:** the public dependency `smol-bytes` crosses 0.1 → 0.2.

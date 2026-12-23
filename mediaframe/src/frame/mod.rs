@@ -841,7 +841,7 @@ impl core::str::FromStr for Rotation {
       b"180" => Self::D180,
       b"270" => Self::D270,
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParseRotationError),
     })
@@ -1620,7 +1620,7 @@ impl core::str::FromStr for FieldOrder {
       b"tb" => Self::Tb,
       b"bt" => Self::Bt,
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParseFieldOrderError),
     })
@@ -1839,7 +1839,7 @@ impl core::str::FromStr for StereoMode {
       b"lines" => Self::Lines,
       b"columns" => Self::Columns,
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParseStereoModeError),
     })
@@ -2242,10 +2242,10 @@ mod planar_8bit;
 #[cfg_attr(docsrs, doc(cfg(feature = "yuv-planar")))]
 mod subsampled_high_bit_planar;
 use derive_more::{Display, IsVariant};
+#[cfg(any(feature = "std", feature = "alloc"))]
+use packvec::Utf8Bytes;
 #[cfg(feature = "yuv-planar")]
 pub use planar_8bit::*;
-#[cfg(any(feature = "std", feature = "alloc"))]
-use smol_bytes::Utf8Bytes;
 #[cfg(feature = "yuv-planar")]
 pub use subsampled_high_bit_planar::*;
 

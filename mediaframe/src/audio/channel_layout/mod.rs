@@ -55,7 +55,7 @@
 use core::str::FromStr;
 
 use derive_more::{Display, IsVariant, TryUnwrap, Unwrap};
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// Audio channel layout — the common named layouts plus an
 /// `Other(Utf8Bytes)` lossless escape.
@@ -466,7 +466,7 @@ impl FromStr for ChannelLayout {
       b"ambisonic1" => Self::Ambisonic1,
       b"ambisonic2" => Self::Ambisonic2,
       b"ambisonic3" => Self::Ambisonic3,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }

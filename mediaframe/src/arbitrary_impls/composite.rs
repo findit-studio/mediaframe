@@ -36,7 +36,7 @@ impl<'a> ::arbitrary::Arbitrary<'a> for crate::audio::ChannelSpec {
         <u32 as ::arbitrary::Arbitrary>::arbitrary(u)?,
         <u32 as ::arbitrary::Arbitrary>::arbitrary(u)?,
       )
-      .with_label(::smol_bytes::Utf8Bytes::from(
+      .with_label(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       )),
     )
@@ -61,7 +61,7 @@ impl<'a> ::arbitrary::Arbitrary<'a> for crate::audio::ChannelLayoutDescription {
         .with_custom_channels(
           <::std::vec::Vec<crate::audio::ChannelSpec> as ::arbitrary::Arbitrary>::arbitrary(u)?,
         )
-        .with_text(::smol_bytes::Utf8Bytes::from(
+        .with_text(::packvec::Utf8Bytes::from(
           <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
         )),
     )
@@ -111,12 +111,12 @@ impl<'a> ::arbitrary::Arbitrary<'a> for crate::audio::Fingerprint {
     // `try_new` rejects empty `algorithm`; ensure non-empty with a fallback
     // so the expect below is sound. Empty `value` is allowed.
     let algo_s = <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?;
-    let algo: ::smol_bytes::Utf8Bytes = if algo_s.is_empty() {
-      ::smol_bytes::Utf8Bytes::from_static("x")
+    let algo: ::packvec::Utf8Bytes = if algo_s.is_empty() {
+      ::packvec::Utf8Bytes::from_static("x")
     } else {
       algo_s.into()
     };
-    let value = ::bytes::Bytes::from(<::std::vec::Vec<u8> as ::arbitrary::Arbitrary>::arbitrary(
+    let value = ::packvec::Bytes::from(<::std::vec::Vec<u8> as ::arbitrary::Arbitrary>::arbitrary(
       u,
     )?);
     Ok(crate::audio::Fingerprint::try_new(algo, value).expect("algo non-empty by construction"))
@@ -128,13 +128,13 @@ impl<'a> ::arbitrary::Arbitrary<'a> for crate::audio::CoverArt {
     // `try_new` rejects empty `mime` and empty `data`; supply both with
     // valid fallbacks so the expect below is sound.
     let mime_s = <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?;
-    let mime: ::smol_bytes::Utf8Bytes = if mime_s.is_empty() {
-      ::smol_bytes::Utf8Bytes::from_static("application/octet-stream")
+    let mime: ::packvec::Utf8Bytes = if mime_s.is_empty() {
+      ::packvec::Utf8Bytes::from_static("application/octet-stream")
     } else {
       mime_s.into()
     };
     let data_v = <::std::vec::Vec<u8> as ::arbitrary::Arbitrary>::arbitrary(u)?;
-    let data = ::bytes::Bytes::from(if data_v.is_empty() {
+    let data = ::packvec::Bytes::from(if data_v.is_empty() {
       ::std::vec![0u8]
     } else {
       data_v
@@ -150,25 +150,25 @@ impl<'a> ::arbitrary::Arbitrary<'a> for crate::audio::Tags {
     // `0`, since type + buffa codec now agree), and `language`
     // (`Option<Language>`, from the curated BCP-47 generator).
     let t = crate::audio::Tags::new()
-      .with_title(::smol_bytes::Utf8Bytes::from(
+      .with_title(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       ))
-      .with_artist(::smol_bytes::Utf8Bytes::from(
+      .with_artist(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       ))
-      .with_album_artist(::smol_bytes::Utf8Bytes::from(
+      .with_album_artist(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       ))
-      .with_album(::smol_bytes::Utf8Bytes::from(
+      .with_album(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       ))
-      .with_composer(::smol_bytes::Utf8Bytes::from(
+      .with_composer(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       ))
-      .with_genre(::smol_bytes::Utf8Bytes::from(
+      .with_genre(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       ))
-      .with_comment(::smol_bytes::Utf8Bytes::from(
+      .with_comment(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       ))
       .with_year(<u16 as ::arbitrary::Arbitrary>::arbitrary(u)?)
@@ -192,10 +192,10 @@ impl<'a> ::arbitrary::Arbitrary<'a> for crate::capture::Device {
     // Both fields are `Utf8Bytes` with empty-string-means-absent semantics;
     // pass arbitrary strings straight through.
     let d = crate::capture::Device::new()
-      .with_make(::smol_bytes::Utf8Bytes::from(
+      .with_make(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       ))
-      .with_model(::smol_bytes::Utf8Bytes::from(
+      .with_model(::packvec::Utf8Bytes::from(
         <::std::string::String as ::arbitrary::Arbitrary>::arbitrary(u)?,
       ));
     Ok(d)

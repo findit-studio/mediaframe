@@ -15,7 +15,7 @@ use std::{
   vec::Vec,
 };
 
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 use super::{Language, ParseLanguageError};
 use crate::lang::registry;

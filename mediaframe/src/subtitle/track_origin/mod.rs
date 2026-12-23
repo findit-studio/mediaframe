@@ -2,7 +2,7 @@
 //! where the bytes come from relative to the media file.
 
 use derive_more::{Display, IsVariant, TryUnwrap, Unwrap};
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// Where this subtitle track came from, relative to the media file
 /// it accompanies.
@@ -206,7 +206,7 @@ impl core::str::FromStr for TrackOrigin {
       b"sidecar" => Self::Sidecar,
       b"external" => Self::External,
       b"derived" => Self::Derived,
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
     })
   }
 }

@@ -3,7 +3,7 @@
 use core::{fmt, str::FromStr};
 use std::{string::ToString, vec::Vec};
 
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 use super::{
   Language, ParseLanguageError, ParseRegionError, ParseScriptSubtagError, Region, ScriptSubtag,
@@ -451,7 +451,7 @@ fn tail(text: &str) -> Result<Utf8Bytes, ParseLanguageIdError> {
     }
   }
 
-  Ok(Utf8Bytes::from(text))
+  Ok(Utf8Bytes::copy_from_str(text))
 }
 
 /// The widest whole tag the registry grandfathered, in bytes.

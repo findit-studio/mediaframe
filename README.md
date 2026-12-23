@@ -170,7 +170,7 @@ speak to without agreeing on anything heavier.
 ```toml
 [dependencies]
 # Lean — codec + color + pixel_format + frame primitives.
-# Adds `mediatime` + `derive_more` + `smol-bytes` (every text seat:
+# Adds `mediatime` + `derive_more` + `packvec` (every text seat:
 # the `Other` escape arms and the `lang` household's subtags).
 mediaframe = "0.13"
 ```

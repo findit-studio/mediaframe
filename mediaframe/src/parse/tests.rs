@@ -125,7 +125,7 @@ enum TestFourCc {
   H264,
   /// The open escape: an unrecognised — or wrongly-cased — spelling,
   /// carried verbatim.
-  Other(smol_bytes::Utf8Bytes),
+  Other(packvec::Utf8Bytes),
 }
 
 #[cfg(any(feature = "std", feature = "alloc"))]
@@ -159,7 +159,7 @@ impl core::str::FromStr for TestFourCc {
     Ok(match key {
       b"AVC1" => Self::Avc1,
       b"H264" => Self::H264,
-      _ => Self::Other(smol_bytes::Utf8Bytes::from(s)),
+      _ => Self::Other(packvec::Utf8Bytes::copy_from_str(s)),
     })
   }
 }
@@ -184,7 +184,7 @@ fn sensitive_case_variant_of_a_roster_name_is_a_table_miss_not_a_healed_hit() {
     let v = spelling.parse::<TestFourCc>().unwrap();
     assert_eq!(
       v,
-      TestFourCc::Other(smol_bytes::Utf8Bytes::from(spelling)),
+      TestFourCc::Other(packvec::Utf8Bytes::copy_from_str(spelling)),
       "{spelling:?} healed to a named variant under Case::Sensitive"
     );
     assert_eq!(v.as_str(), spelling);
@@ -198,10 +198,7 @@ fn sensitive_case_variant_of_a_roster_name_is_a_table_miss_not_a_healed_hit() {
 #[test]
 fn sensitive_stranger_round_trips_through_other_verbatim() {
   let v = "VeNdOr_Tag".parse::<TestFourCc>().unwrap();
-  assert_eq!(
-    v,
-    TestFourCc::Other(smol_bytes::Utf8Bytes::from("VeNdOr_Tag"))
-  );
+  assert_eq!(v, TestFourCc::Other(packvec::Utf8Bytes::from("VeNdOr_Tag")));
   assert_eq!(v.as_str(), "VeNdOr_Tag");
   assert_eq!(v.as_str().parse::<TestFourCc>().unwrap(), v);
 }
@@ -217,6 +214,6 @@ fn sensitive_other_inherits_the_declared_case_with_no_extra_wiring() {
   assert_eq!(TestFourCc::other("AVC1"), TestFourCc::Avc1);
   assert_eq!(
     TestFourCc::other("avc1"),
-    TestFourCc::Other(smol_bytes::Utf8Bytes::from("avc1"))
+    TestFourCc::Other(packvec::Utf8Bytes::from("avc1"))
   );
 }

@@ -49,7 +49,7 @@
 
 use derive_more::{Display, IsVariant};
 #[cfg(any(feature = "std", feature = "alloc"))]
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// Pixel format identifier covering FFmpeg + Bayer + cinema-RAW.
 ///
@@ -2187,7 +2187,7 @@ impl core::str::FromStr for PixelFormat {
       b"monow" => Self::Monowhite,
 
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParsePixelFormatError),
     })

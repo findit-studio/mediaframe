@@ -2013,7 +2013,7 @@ fn build_codec_module(
     use core::str::FromStr;
 
     use derive_more::{Display, IsVariant, TryUnwrap, Unwrap};
-    use smol_bytes::Utf8Bytes;
+    use packvec::Utf8Bytes;
 
     #video_enum
 
@@ -2285,7 +2285,7 @@ fn build_codec_enum(
         let folded = crate::parse::lookup(crate::parse::Case::Insensitive, s, &mut buf);
         Ok(match folded {
           #(#from_str_arms)*
-          _ => Self::Other(Utf8Bytes::from(s)),
+          _ => Self::Other(Utf8Bytes::copy_from_str(s)),
         })
       }
     }

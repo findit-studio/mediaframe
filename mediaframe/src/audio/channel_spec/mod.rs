@@ -1,7 +1,7 @@
 //! One channel's entry in a custom-ordered layout — index, backend raw
 //! id, and an optional label.
 
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// One entry in a
 /// [`ChannelLayoutDescription::custom_channels`](crate::audio::ChannelLayoutDescription::custom_channels)

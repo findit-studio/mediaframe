@@ -313,7 +313,7 @@ use ::buffa::{
     string_encoded_len, uint32_encoded_len, uint64_encoded_len,
   },
 };
-use smol_bytes::Utf8Bytes;
+use packvec::{Bytes, Utf8Bytes};
 
 use crate::{
   audio::{
@@ -2152,7 +2152,7 @@ impl Message for Fingerprint {
         };
         // Preserve existing `value`, swap `algorithm`. `try_new`
         // moves the bytes back in unchanged.
-        let value = self.value().to_vec();
+        let value = self.value_bytes();
         *self = Fingerprint::try_new(algo, value).unwrap_or_else(|_| audio_fingerprint_seed());
       }
       2 => {
@@ -2165,7 +2165,7 @@ impl Message for Fingerprint {
         }
         let bytes = decode_bytes(buf)?;
         // Preserve `algorithm`, replace `value`.
-        let algo = Utf8Bytes::from(self.algorithm());
+        let algo = Utf8Bytes::copy_from_str(self.algorithm());
         *self = Fingerprint::try_new(algo, bytes).unwrap_or_else(|_| audio_fingerprint_seed());
       }
       _ => skip_field_depth(tag, buf, ctx.depth())?,
@@ -2238,11 +2238,10 @@ impl Message for CoverArt {
         } else {
           Utf8Bytes::from(mime)
         };
-        let data = self.data().to_vec();
-        let data = if data.is_empty() {
-          std::vec![0u8]
+        let data = if self.data().is_empty() {
+          Bytes::from_static(&[0u8])
         } else {
-          data
+          self.data_bytes()
         };
         *self = CoverArt::try_new(mime, data).unwrap_or_else(|_| audio_cover_art_seed());
       }
@@ -2262,7 +2261,7 @@ impl Message for CoverArt {
         } else {
           data
         };
-        let mime = Utf8Bytes::from(self.mime());
+        let mime = Utf8Bytes::copy_from_str(self.mime());
         *self = CoverArt::try_new(mime, data).unwrap_or_else(|_| audio_cover_art_seed());
       }
       _ => skip_field_depth(tag, buf, ctx.depth())?,
@@ -2750,7 +2749,7 @@ impl Message for Device {
           });
         }
         let s = decode_string(buf)?;
-        self.set_make(s.as_str());
+        self.set_make(s);
       }
       2 => {
         if tag.wire_type() != WireType::LengthDelimited {
@@ -2761,7 +2760,7 @@ impl Message for Device {
           });
         }
         let s = decode_string(buf)?;
-        self.set_model(s.as_str());
+        self.set_model(s);
       }
       _ => skip_field_depth(tag, buf, ctx.depth())?,
     }

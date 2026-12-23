@@ -13,10 +13,10 @@ rust-version = "1.95.0"
 
 [features]
 default = ["std"]
-alloc   = ["dep:smol-bytes", "smol-bytes/alloc", "dep:simdutf8", "dep:bytes", "derive_more/unwrap", "derive_more/try_unwrap"]
-std     = ["alloc", "thiserror/default", "bytes?/std", "smol-bytes?/std", "simdutf8?/std"]
+alloc   = ["dep:packvec", "packvec/alloc", "packvec/simdutf8", "dep:simdutf8", "derive_more/unwrap", "derive_more/try_unwrap"]
+std     = ["alloc", "thiserror/default", "packvec?/std", "simdutf8?/std"]
 buffa   = ["dep:buffa", "mediatime/buffa", "alloc"]
-serde   = ["dep:serde", "smol-bytes?/serde", "bytes?/serde"]
+serde   = ["dep:serde", "packvec?/serde"]
 arbitrary  = ["std", "dep:arbitrary"]
 quickcheck = ["std", "dep:quickcheck", "dep:quickcheck-richderive"]
 
@@ -48,9 +48,8 @@ derive_more = { version = "2", default-features = false, features = ["display", 
 mediatime   = { version = "0.5", default-features = false }
 thiserror   = { version = "2", default-features = false }
 half        = { version = "2", default-features = false, optional = true }
-smol-bytes  = { version = "0.2", default-features = false, optional = true }
+packvec     = { version = "0.1", default-features = false, optional = true }
 simdutf8    = { version = "0.1", default-features = false, optional = true }
-bytes       = { version = "1", default-features = false, optional = true }
 buffa       = { version = "0.9", default-features = false, optional = true }
 
 serde       = { version = "1", default-features = false, optional = true, features = ["derive"] }

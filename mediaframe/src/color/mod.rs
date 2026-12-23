@@ -3,7 +3,7 @@
 
 use derive_more::{Display, IsVariant};
 #[cfg(any(feature = "std", feature = "alloc"))]
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// Base id for **mediaframe-domain** colour concepts that have no
 /// ITU-T H.273 / FFmpeg `AVCol*` code point.
@@ -335,7 +335,7 @@ impl core::str::FromStr for Matrix {
       b"unknown" => Self::Unspecified,
 
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParseMatrixError),
     })
@@ -882,7 +882,7 @@ impl core::str::FromStr for Primaries {
       b"unknown" => Self::Unspecified,
 
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParsePrimariesError),
     })
@@ -1170,7 +1170,7 @@ impl core::str::FromStr for Transfer {
       b"bt470bg" => Self::Gamma28,
 
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParseTransferError),
     })
@@ -1357,7 +1357,7 @@ impl core::str::FromStr for DynamicRange {
       b"unknown" => Self::Unspecified,
 
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParseDynamicRangeError),
     })
@@ -1562,7 +1562,7 @@ impl core::str::FromStr for ChromaLocation {
       b"bottomleft" => Self::BottomLeft,
       b"bottom" => Self::Bottom,
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParseChromaLocationError),
     })
@@ -2002,7 +2002,7 @@ impl core::str::FromStr for DcpTargetGamut {
       b"rec709" => Self::Rec709,
       b"rec2020" => Self::Rec2020,
       #[cfg(any(feature = "std", feature = "alloc"))]
-      _ => Self::Other(Utf8Bytes::from(s)),
+      _ => Self::Other(Utf8Bytes::copy_from_str(s)),
       #[cfg(not(any(feature = "std", feature = "alloc")))]
       _ => return Err(ParseDcpTargetGamutError),
     })

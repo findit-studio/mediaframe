@@ -99,7 +99,7 @@
 //!
 //! [`LanguageId`](crate::lang::LanguageId)'s tail is the exception and the reason the exception exists: variants, extensions
 //! and the private-use sequence have no width the grammar bounds, so that one seat is a
-//! `smol_bytes::Utf8Bytes` — the text seat the retrieval layer downstream addresses a row by, which
+//! `packvec::Utf8Bytes` — the text seat the retrieval layer downstream addresses a row by, which
 //! is what lets an identity be keyed there without a copy at the boundary. It is the household's
 //! only heap-backed field, and therefore the only reason a `LanguageId` is `Clone` and not `Copy`.
 
@@ -169,11 +169,11 @@ macro_rules! subtag_common {
 
     /// The same door, off the text seat this household carries — the inverse of the `From` row
     /// below, and fallible where that one is not.
-    impl ::core::convert::TryFrom<::smol_bytes::Utf8Bytes> for $subtag {
+    impl ::core::convert::TryFrom<::packvec::Utf8Bytes> for $subtag {
       type Error = $error;
 
       #[inline]
-      fn try_from(text: ::smol_bytes::Utf8Bytes) -> ::core::result::Result<Self, Self::Error> {
+      fn try_from(text: ::packvec::Utf8Bytes) -> ::core::result::Result<Self, Self::Error> {
         Self::new(text.as_str())
       }
     }
@@ -189,10 +189,10 @@ macro_rules! subtag_common {
     ///
     /// Built from the inline bytes rather than handed over: a subtag IS its bytes, so there is no
     /// inner seat to give away — which is the whole of what makes these three [`Copy`].
-    impl ::core::convert::From<$subtag> for ::smol_bytes::Utf8Bytes {
+    impl ::core::convert::From<$subtag> for ::packvec::Utf8Bytes {
       #[inline]
       fn from(subtag: $subtag) -> Self {
-        Self::from(subtag.as_str())
+        Self::copy_from_str(subtag.as_str())
       }
     }
 

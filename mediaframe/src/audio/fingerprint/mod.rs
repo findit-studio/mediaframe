@@ -1,7 +1,6 @@
 //! Audio fingerprint — algorithm-tagged raw bytes.
 
-use bytes::Bytes;
-use smol_bytes::Utf8Bytes;
+use packvec::{Bytes, Utf8Bytes};
 
 /// Audio fingerprint value object — a free-text algorithm label
 /// (`"chromaprint"`, `"acoustid"`, `"audiocrc32"`, …) plus the raw
@@ -9,7 +8,7 @@ use smol_bytes::Utf8Bytes;
 ///
 /// The byte layout is opaque to this crate; the `algorithm` label is
 /// the routing key that lets a downstream consumer interpret the
-/// bytes correctly. The payload is held as [`bytes::Bytes`] (O(1)
+/// bytes correctly. The payload is held as [`packvec::Bytes`] (O(1)
 /// clone). Empty `algorithm` is rejected because an unlabelled
 /// fingerprint cannot be routed; empty `value` is **allowed** (some
 /// algorithms emit an empty fingerprint for silence / sub-second
@@ -117,7 +116,7 @@ impl Fingerprint {
   }
 
   /// Returns the fingerprint payload as a cheaply-cloneable
-  /// [`bytes::Bytes`] handle (O(1) refcount bump, no copy).
+  /// [`packvec::Bytes`] handle (O(1) refcount bump, no copy).
   #[cfg_attr(not(tarpaulin), inline(always))]
   pub fn value_bytes(&self) -> Bytes {
     self.value.clone()

@@ -10,7 +10,7 @@ use std::{
   vec::Vec,
 };
 
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 use super::{
   Language, LanguageId, ParseLanguageError, ParseRegionError, ParseScriptSubtagError, Region,

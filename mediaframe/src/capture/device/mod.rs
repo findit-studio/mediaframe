@@ -7,7 +7,7 @@
 //! `"ILCE-7M4"`. Empty string means absent (never `Option<Utf8Bytes>`)
 //! per the mediaframe convention shared with the codec module.
 
-use smol_bytes::Utf8Bytes;
+use packvec::Utf8Bytes;
 
 /// EXIF-style capture device descriptor — manufacturer + model.
 ///

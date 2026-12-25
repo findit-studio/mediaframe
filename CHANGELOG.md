@@ -6,13 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.14.0] — 2026-12-23
+## [0.14.0] — 2026-12-25
 
-**Breaking:** the public dependencies `smol-bytes` (`0.2`) and `bytes` (`1`) are replaced by `packvec` (`0.1`).
+**Breaking:** the public dependencies `smol-bytes` (`0.2`) and `bytes` (`1`) are replaced by `packvec` (`0.2`), and MSRV moves from Rust `1.95.0` to `1.100.0`.
 
 ### Changed
 
-- **`smol-bytes` + `bytes` → `packvec` 0.1** (#74).
+- **`smol-bytes` + `bytes` → `packvec` 0.2** (#74).
   Every text seat in the public API — the `Other(Utf8Bytes)` escape arms,
   the `lang` subtags and `LanguageId::rest`, `ChannelSpec`,
   `ChannelLayoutDescription`, `Tags`, `Device`, `GeoLocationError`, and
@@ -28,6 +28,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   The `alloc` feature enables `packvec/alloc` and `packvec/simdutf8`, `std`
   forwards `packvec?/std`, and `serde` forwards `packvec?/serde`. Both
   serde and buffa wire encodings are unchanged, byte for byte.
+- **MSRV `1.95.0` → `1.100.0`.** Required by `packvec` 0.2 (`core::alloc::Allocator`).
 
 ## [0.13.0] — 2026-11-05
 

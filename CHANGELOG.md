@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+**Breaking:** the public dependency `packvec` crosses `0.2` → `0.3`.
+
+### Changed
+
+- **`packvec` `0.2` → `0.3`.** Public text and payload fields carrying
+  `packvec::Utf8Bytes` and `packvec::Bytes` now link `packvec` `0.3`.
+  No source line, feature gate, or serde/buffa wire encoding changes.
+
 ## [0.14.0] — 2026-12-25
 
 **Breaking:** the public dependencies `smol-bytes` (`0.2`) and `bytes` (`1`) are replaced by `packvec` (`0.2`), and MSRV moves from Rust `1.95.0` to `1.100.0`.

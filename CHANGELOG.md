@@ -6,11 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.15.0] — 2026-12-28
+
 **Breaking:** the public dependency `packvec` crosses `0.2` → `0.3`.
 
 ### Changed
 
-- **`packvec` `0.2` → `0.3`.** Public text and payload fields carrying
+- **`packvec` `0.2` → `0.3`** (#77). Public text and payload fields carrying
   `packvec::Utf8Bytes` and `packvec::Bytes` now link `packvec` `0.3`.
   No source line, feature gate, or serde/buffa wire encoding changes.
 
